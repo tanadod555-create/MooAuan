@@ -1838,8 +1838,8 @@ export const FoodView: React.FC = () => {
       {/* ======================================================== */}
       {/* CLASSIC ACTION BUTTONS BAR (Above Chat & History)        */}
       {/* ======================================================== */}
-      <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
-        {/* 1. Take Photo (Opens Photo + Note Modal) */}
+      <div className="grid grid-cols-5 gap-2">
+        {/* 1. Take Photo */}
         <button
           type="button"
           onClick={() => {
@@ -1850,16 +1850,20 @@ export const FoodView: React.FC = () => {
             }
             cameraInputRef.current?.click();
           }}
-          className="py-2 px-1 sm:py-2.5 sm:px-2 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 shadow-2xs shadow-pink-200/60 active:scale-95 transition cursor-pointer min-h-[52px]"
-          title="ถ่ายรูปอาหาร + พิมพ์รายละเอียดให้ AI"
+          className={`py-2 px-1.5 sm:py-2.5 sm:px-2 rounded-xl text-white font-medium flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 shadow-[0_1px_2px_rgba(31,27,22,0.06)] active:scale-[0.98] transition-colors cursor-pointer min-h-[48px] ${
+            selectedUserKey === 'partner'
+              ? 'bg-[#db2777] hover:bg-[#be185d]'
+              : 'bg-[#0284c7] hover:bg-[#0369a1]'
+          }`}
+          title="ถ่ายรูปอาหารพร้อมพิมพ์รายละเอียดให้ AI"
         >
-          <Camera size={17} className={`stroke-[2.5] shrink-0 ${isFoodScanning ? 'animate-pulse' : ''}`} />
-          <span className="text-[10px] sm:text-xs font-bold truncate max-w-full text-center">
+          <Camera size={16} strokeWidth={1.5} className="shrink-0" />
+          <span className="text-[11px] sm:text-xs font-medium truncate max-w-full text-center">
             {isFoodScanning ? 'สแกน...' : 'ถ่ายรูป'}
           </span>
         </button>
 
-        {/* 2. Choose from Gallery (Opens Photo + Note Modal) */}
+        {/* 2. Choose from Gallery */}
         <button
           type="button"
           onClick={() => {
@@ -1870,14 +1874,14 @@ export const FoodView: React.FC = () => {
             }
             galleryInputRef.current?.click();
           }}
-          className="py-2 px-1 sm:py-2.5 sm:px-2 rounded-2xl bg-white hover:bg-pink-50 border border-pink-200/90 text-pink-700 font-bold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 shadow-2xs active:scale-95 transition cursor-pointer min-h-[52px]"
-          title="เลือกรูปอาหารจากคลัง + พิมพ์รายละเอียด"
+          className="py-2 px-1.5 sm:py-2.5 sm:px-2 rounded-xl bg-[#fdfbf7] hover:bg-[#efe9df] border border-[#1f1b16]/10 text-[#1f1b16] font-medium flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 active:scale-[0.98] transition-colors cursor-pointer min-h-[48px]"
+          title="เลือกรูปอาหารจากคลัง"
         >
-          <Upload size={17} className="shrink-0 text-pink-500" />
-          <span className="text-[10px] sm:text-xs font-bold truncate max-w-full text-center">คลังรูป</span>
+          <Upload size={16} strokeWidth={1.5} className="shrink-0 text-[#5e554a]" />
+          <span className="text-[11px] sm:text-xs font-medium truncate max-w-full text-center">คลังรูป</span>
         </button>
 
-        {/* 3. AI Text Search & Calculate */}
+        {/* 3. AI Text Search */}
         <button
           type="button"
           onClick={() => {
@@ -1888,131 +1892,138 @@ export const FoodView: React.FC = () => {
             }
             setShowAiTextModal(true);
           }}
-          className="py-2 px-1 sm:py-2.5 sm:px-2 rounded-2xl bg-gradient-to-r from-purple-500 via-indigo-500 to-pink-500 hover:from-purple-600 hover:via-indigo-600 hover:to-pink-600 text-white font-bold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 shadow-2xs shadow-purple-200/50 active:scale-95 transition cursor-pointer min-h-[52px]"
+          className="py-2 px-1.5 sm:py-2.5 sm:px-2 rounded-xl bg-[#efe9df] hover:bg-[#e6dfd3] border border-[#1f1b16]/10 text-[#1f1b16] font-medium flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 active:scale-[0.98] transition-colors cursor-pointer min-h-[48px]"
           title="พิมพ์สั่ง AI ค้นหาแคลและสารอาหาร"
         >
-          <Sparkles size={17} className="shrink-0" />
-          <span className="text-[10px] sm:text-xs font-bold truncate max-w-full text-center">พิมพ์สั่ง AI</span>
+          <Sparkles size={16} strokeWidth={1.5} className="shrink-0 text-[#5e554a]" />
+          <span className="text-[11px] sm:text-xs font-medium truncate max-w-full text-center">พิมพ์สั่ง AI</span>
         </button>
 
         {/* 4. Quick Food Database */}
         <button
           type="button"
           onClick={() => setShowFoodDbModal(true)}
-          className="py-2 px-1 sm:py-2.5 sm:px-2 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100/80 hover:to-teal-100/80 border border-emerald-200/80 text-emerald-800 font-bold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 shadow-2xs active:scale-95 transition cursor-pointer min-h-[52px]"
-          title="เปิดตารางอาหารด่วน แตะลงมื้อทันที"
+          className="py-2 px-1.5 sm:py-2.5 sm:px-2 rounded-xl bg-[#fdfbf7] hover:bg-[#efe9df] border border-[#1f1b16]/10 text-[#1f1b16] font-medium flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 active:scale-[0.98] transition-colors cursor-pointer min-h-[48px]"
+          title="เปิดตารางอาหารด่วน"
         >
-          <BookOpen size={17} className="shrink-0 text-emerald-600" />
-          <span className="text-[10px] sm:text-xs font-bold truncate max-w-full text-center">ตารางด่วน</span>
+          <BookOpen size={16} strokeWidth={1.5} className="shrink-0 text-[#5e554a]" />
+          <span className="text-[11px] sm:text-xs font-medium truncate max-w-full text-center">ตารางด่วน</span>
         </button>
 
         {/* 5. Manual Add */}
         <button
           type="button"
           onClick={() => setShowManualModal(true)}
-          className="py-2 px-1 sm:py-2.5 sm:px-2 rounded-2xl bg-white/95 hover:bg-pink-50/70 border border-pink-200/80 text-slate-700 font-bold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 shadow-2xs active:scale-95 transition cursor-pointer min-h-[52px]"
-          title="กรอกรายการและสารอาหารเอง"
+          className="py-2 px-1.5 sm:py-2.5 sm:px-2 rounded-xl bg-[#fdfbf7] hover:bg-[#efe9df] border border-[#1f1b16]/10 text-[#1f1b16] font-medium flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 active:scale-[0.98] transition-colors cursor-pointer min-h-[48px]"
+          title="กรอกรายการอาหารเอง"
         >
-          <Plus size={17} className="shrink-0 text-slate-600" />
-          <span className="text-[10px] sm:text-xs font-bold truncate max-w-full text-center">กรอกเอง</span>
+          <Plus size={16} strokeWidth={1.5} className="shrink-0 text-[#5e554a]" />
+          <span className="text-[11px] sm:text-xs font-medium truncate max-w-full text-center">กรอกเอง</span>
         </button>
       </div>
 
       {/* ======================================================== */}
-      {/* SUBTAB SWITCHER: Chat vs Today's Food List (Matching Setthi) */}
+      {/* SUBTAB SWITCHER: Chat vs Today's Food List               */}
       {/* ======================================================== */}
-      <div className="flex bg-pink-100/70 p-1 rounded-2xl border border-pink-200 shadow-2xs">
+      <div className="flex bg-[#efe9df] p-1 rounded-xl border border-[#1f1b16]/10">
         <button
           type="button"
           onClick={() => setFoodSubTab('chat')}
-          className={`flex-1 py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer ${
+          className={`flex-1 h-8 px-3 rounded-lg font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
             foodSubTab === 'chat'
-              ? 'bg-pink-500 text-white shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? selectedUserKey === 'partner'
+                ? 'bg-[#db2777] text-white'
+                : 'bg-[#0284c7] text-white'
+              : 'text-[#5e554a] hover:text-[#1f1b16]'
           }`}
         >
-          <MessageCircle size={15} />
+          <MessageCircle size={14} strokeWidth={1.5} />
           <span>แชทบันทึกอาหาร</span>
         </button>
         <button
           type="button"
           onClick={() => setFoodSubTab('history')}
-          className={`flex-1 py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer ${
+          className={`flex-1 h-8 px-3 rounded-lg font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer tabular-nums ${
             foodSubTab === 'history'
-              ? 'bg-pink-500 text-white shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? selectedUserKey === 'partner'
+                ? 'bg-[#db2777] text-white'
+                : 'bg-[#0284c7] text-white'
+              : 'text-[#5e554a] hover:text-[#1f1b16]'
           }`}
         >
-          <UtensilsCrossed size={15} />
+          <UtensilsCrossed size={14} strokeWidth={1.5} />
           <span>รายการอาหารวันนี้ ({todayLogs.length})</span>
         </button>
       </div>
 
       {/* ======================================================== */}
-      {/* SUBTAB 1: CHAT-FIRST INTERFACE: หมูอ้วนสายกิน (AI Food Chat) */}
+      {/* SUBTAB 1: CHAT-FIRST INTERFACE (AI Food Chat)            */}
       {/* ======================================================== */}
       {foodSubTab === 'chat' && (
-      <div className="bg-white rounded-3xl border-2 border-pink-200 shadow-sm overflow-hidden flex flex-col h-[52vh] sm:h-[56vh]">
+      <div className="bg-[#fdfbf7] rounded-2xl border border-[#1f1b16]/10 shadow-[0_1px_2px_rgba(31,27,22,0.05)] overflow-hidden flex flex-col h-[52vh] sm:h-[56vh]">
         {/* Chat Messages Stream */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3.5 overscroll-contain">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 overscroll-contain">
           {foodChatMessages.map((msg) => (
             <div
               key={msg.id}
               className={`flex gap-2.5 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               {msg.sender === 'bot' && (
-                <div className="w-8 h-8 rounded-full bg-pink-100 border border-pink-300 flex items-center justify-center text-base shrink-0 shadow-2xs mt-1">
-                  🐷
+                <div className="w-8 h-8 rounded-lg bg-[#efe9df] border border-[#1f1b16]/10 flex items-center justify-center shrink-0 mt-1">
+                  <UtensilsCrossed size={15} strokeWidth={1.5} className="text-[#5e554a]" />
                 </div>
               )}
 
               <div
                 className={`max-w-[85%] sm:max-w-[75%] rounded-2xl p-3 text-xs sm:text-sm ${
                   msg.sender === 'user'
-                    ? 'bg-gradient-to-r from-pink-400 to-rose-400 text-white rounded-tr-xs shadow-xs'
-                    : 'bg-pink-50/50 border border-pink-200/70 text-slate-800 rounded-tl-xs shadow-2xs space-y-2'
+                    ? 'bg-[#1f1b16] text-[#fdfbf7] rounded-tr-sm'
+                    : 'bg-[#efe9df]/60 border border-[#1f1b16]/8 text-[#1f1b16] rounded-tl-sm space-y-2'
                 }`}
               >
-                {/* Photo Preview if user sent an image */}
                 {msg.imageUrl && (
-                  <div className="w-28 h-32 sm:w-36 sm:h-40 rounded-xl overflow-hidden border border-white/50 shadow-xs mb-1 bg-slate-800">
+                  <div className="w-28 h-32 sm:w-36 sm:h-40 rounded-xl overflow-hidden border border-[#1f1b16]/10 mb-1.5 bg-[#1f1b16]">
                     <img src={msg.imageUrl} alt="Food preview" className="w-full h-full object-cover" />
                   </div>
                 )}
 
-                {msg.text && <p className="leading-relaxed font-medium">{msg.text}</p>}
+                {msg.text && <p className="leading-relaxed font-normal">{msg.text}</p>}
 
                 {/* Nutritional Card if meal items detected */}
                 {msg.items && msg.items.length > 0 && (
-                  <div className="bg-white rounded-xl p-3 border border-pink-200 shadow-2xs space-y-2 mt-1">
+                  <div className="bg-[#fdfbf7] rounded-xl p-3 border border-[#1f1b16]/10 space-y-2 mt-1">
                     {msg.items.map((it, idx) => (
-                      <div key={idx} className="border-b border-pink-100 last:border-b-0 pb-1.5 last:pb-0">
+                      <div key={idx} className="border-b border-[#1f1b16]/8 last:border-b-0 pb-1.5 last:pb-0">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-extrabold text-slate-800 text-xs truncate">{it.name}</span>
-                          <span className="font-mono font-black text-pink-600 text-xs">{it.kcal} kcal</span>
+                          <span className="font-semibold text-[#1f1b16] text-xs truncate">{it.name}</span>
+                          <span className="font-mono font-medium tabular-nums text-[#db2777] text-xs">{it.kcal} kcal</span>
                         </div>
-                        <div className="flex items-center gap-2 text-[10px] text-slate-500 font-semibold mt-0.5">
-                          <span>⚖️ {it.grams}g</span>
-                          <span>🥩 P: {it.protein_g}g</span>
-                          <span>🍚 C: {it.carb_g}g</span>
-                          <span>🥑 F: {it.fat_g}g</span>
+                        <div className="flex items-center gap-2 text-[11px] text-[#5e554a] font-normal tabular-nums mt-0.5">
+                          <span>{it.grams} g</span>
+                          <span>·</span>
+                          <span>P {it.protein_g}g</span>
+                          <span>·</span>
+                          <span>C {it.carb_g}g</span>
+                          <span>·</span>
+                          <span>F {it.fat_g}g</span>
                         </div>
                       </div>
                     ))}
 
-                    <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-pink-100 text-[10px]">
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold flex items-center gap-1">
-                        <span>🟢 บันทึกลงมื้ออาหารแล้ว</span>
+                    <div className="flex items-center gap-2 flex-wrap pt-1.5 border-t border-[#1f1b16]/8 text-[11px]">
+                      <span className="inline-flex items-center gap-1 text-[#16a34a] font-medium">
+                        <CheckCircle2 size={12} strokeWidth={1.5} />
+                        <span>บันทึกลงมื้ออาหารแล้ว</span>
                       </span>
 
                       {msg.priceThb && (
                         <button
                           type="button"
                           onClick={() => setActiveWorld('setthi')}
-                          className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-bold hover:bg-amber-100 transition cursor-pointer flex items-center gap-1"
-                          title="แตะเพื่อเปิดดูในหมูอ้วนเศรษฐี"
+                          className="px-2 py-0.5 rounded-md bg-[#efe9df] text-[#1f1b16] border border-[#1f1b16]/10 font-medium hover:bg-[#e6dfd3] transition-colors cursor-pointer tabular-nums"
+                          title="เปิดดูในหมูอ้วนเศรษฐี"
                         >
-                          <span>💰 ลงเศรษฐีแล้ว ฿{msg.priceThb} ➜</span>
+                          ลงเศรษฐีแล้ว ฿{msg.priceThb}
                         </button>
                       )}
                     </div>
@@ -2020,8 +2031,8 @@ export const FoodView: React.FC = () => {
                 )}
 
                 <span
-                  className={`block text-[10px] mt-1 text-right ${
-                    msg.sender === 'user' ? 'text-pink-100' : 'text-slate-400'
+                  className={`block text-[10px] mt-1 text-right tabular-nums ${
+                    msg.sender === 'user' ? 'text-[#fdfbf7]/70' : 'text-[#7b7266]'
                   }`}
                 >
                   {msg.createdAt}
@@ -2031,72 +2042,72 @@ export const FoodView: React.FC = () => {
           ))}
 
           {isFoodChatProcessing && (
-            <div className="flex gap-2.5 justify-start items-center animate-pulse">
-              <div className="w-8 h-8 rounded-full bg-pink-100 border border-pink-300 flex items-center justify-center text-base shrink-0 shadow-2xs">
-                🐷
+            <div className="flex gap-2.5 justify-start items-center">
+              <div className="w-8 h-8 rounded-lg bg-[#efe9df] border border-[#1f1b16]/10 flex items-center justify-center shrink-0">
+                <UtensilsCrossed size={15} strokeWidth={1.5} className="text-[#5e554a]" />
               </div>
-              <div className="bg-pink-50 border border-pink-200 rounded-2xl px-3.5 py-2 text-xs font-bold text-pink-800 flex items-center gap-2">
-                <Loader2 size={14} className="animate-spin text-pink-500" />
-                <span>{foodChatStatus || 'หมูอ้วนกำลังคำนวณ...'}</span>
+              <div className="bg-[#efe9df] border border-[#1f1b16]/10 rounded-xl px-3.5 py-2 text-xs font-medium text-[#1f1b16] flex items-center gap-2">
+                <Loader2 size={14} className="animate-spin text-[#db2777]" />
+                <span>{foodChatStatus || 'กำลังคำนวณสารอาหาร...'}</span>
               </div>
             </div>
           )}
 
-          {/* Live Pending Draft Bubble for Food Photos (Shows image staged in chat with real-time typed text!) */}
+          {/* Live Pending Draft Bubble for Food Photos */}
           {stagedFoodPhotos.length > 0 && (
             <div className="flex gap-2.5 justify-end animate-fadeIn">
-              <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl p-3 text-xs sm:text-sm bg-gradient-to-br from-pink-50 to-rose-50 border-2 border-dashed border-pink-400 text-pink-950 rounded-tr-xs shadow-md space-y-2.5">
-                <div className="flex items-center justify-between text-[11px] font-black text-pink-900 pb-1.5 border-b border-pink-200/70">
+              <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl p-3 text-xs sm:text-sm bg-[#efe9df]/70 border border-dashed border-[#db2777]/50 text-[#1f1b16] rounded-tr-sm space-y-2.5">
+                <div className="flex items-center justify-between text-xs font-medium text-[#1f1b16] pb-1.5 border-b border-[#1f1b16]/10">
                   <span className="flex items-center gap-1.5">
-                    <span>📸 แนบรูปอาหารแล้ว ({stagedFoodPhotos.length} รูป)</span>
+                    <Camera size={14} strokeWidth={1.5} className="text-[#db2777]" />
+                    <span className="tabular-nums">แนบรูปอาหารแล้ว {stagedFoodPhotos.length} รูป</span>
                   </span>
-                  <span className="text-[10px] text-pink-700 bg-pink-200/70 px-2 py-0.5 rounded-full font-bold animate-pulse">
-                    ค้างไว้รอส่ง ⏳
+                  <span className="inline-flex items-center gap-1 text-[11px] text-[#5e554a] bg-[#fdfbf7] px-2 py-0.5 rounded-md border border-[#1f1b16]/10">
+                    <Clock size={11} strokeWidth={1.5} />
+                    รอส่ง
                   </span>
                 </div>
 
-                {/* Grid of staged food photos with clear remove buttons */}
                 <div className="flex gap-2 flex-wrap">
                   {stagedFoodPhotos.map((photo, idx) => (
                     <div
                       key={idx}
-                      className="relative w-20 h-28 sm:w-24 sm:h-32 rounded-xl overflow-hidden border-2 border-pink-300 shadow-sm bg-slate-900 shrink-0"
+                      className="relative w-20 h-28 sm:w-24 sm:h-32 rounded-xl overflow-hidden border border-[#1f1b16]/15 bg-[#1f1b16] shrink-0"
                     >
                       <img src={photo.previewUrl} alt="Staged food" className="w-full h-full object-cover" />
                       <button
                         type="button"
                         onClick={() => removeStagedFoodPhoto(idx)}
-                        className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/75 hover:bg-rose-500 text-white flex items-center justify-center text-[10px] font-bold cursor-pointer shadow-md transition"
+                        className="absolute top-1 right-1 w-5 h-5 rounded-md bg-[#1f1b16]/80 hover:bg-[#dc2626] text-white flex items-center justify-center cursor-pointer transition-colors"
                         title="ลบรูปนี้"
                       >
-                        ✕
+                        <X size={12} strokeWidth={2} />
                       </button>
                     </div>
                   ))}
                 </div>
 
-                {/* Live typing text preview */}
-                <div className="bg-white/90 p-2.5 rounded-xl border border-pink-200/80 shadow-2xs">
+                <div className="bg-[#fdfbf7] p-2.5 rounded-xl border border-[#1f1b16]/10">
                   {foodChatInput.trim() ? (
-                    <div className="space-y-1">
-                      <span className="text-[10px] font-bold text-pink-700 block">ข้อความกำกับ:</span>
-                      <p className="font-bold text-slate-800 text-xs sm:text-sm break-words leading-relaxed">
+                    <div className="space-y-0.5">
+                      <span className="text-[11px] font-medium text-[#7b7266] block">ข้อความกำกับ</span>
+                      <p className="font-medium text-[#1f1b16] text-xs sm:text-sm break-words leading-relaxed">
                         {foodChatInput}
                       </p>
                     </div>
                   ) : (
-                    <p className="text-[11px] text-pink-700 italic flex items-center gap-1.5">
-                      <span>✏️ พิมพ์รายละเอียดอาหารในช่องด้านล่าง (เช่น "กินครึ่งเดียว 50 บาท") แล้วกดส่ง 🚀</span>
+                    <p className="text-xs text-[#5e554a]">
+                      พิมพ์รายละเอียดอาหารด้านล่าง (เช่น กินครึ่งเดียว 50 บาท) แล้วกดส่ง
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-0.5 text-[10px] text-pink-700">
-                  <span>กดปุ่ม "ส่ง" ด้านล่างเมื่อพิมพ์เสร็จ</span>
+                <div className="flex items-center justify-between pt-0.5 text-[11px] text-[#7b7266]">
+                  <span>กดปุ่มส่งด้านล่างเมื่อพิมพ์เสร็จ</span>
                   <button
                     type="button"
                     onClick={() => setStagedFoodPhotos([])}
-                    className="text-rose-600 hover:underline font-bold cursor-pointer"
+                    className="text-[#dc2626] hover:underline font-medium cursor-pointer"
                   >
                     ยกเลิกรูปทั้งหมด
                   </button>
@@ -2109,8 +2120,8 @@ export const FoodView: React.FC = () => {
         </div>
 
         {/* Quick Food Prompt Chips */}
-        <div className="px-3 py-1.5 bg-pink-50/50 border-t border-pink-100 flex items-center gap-1.5 overflow-x-auto text-[11px] no-scrollbar">
-          <span className="text-pink-400 font-bold shrink-0">ด่วน:</span>
+        <div className="px-3 py-2 bg-[#efe9df]/50 border-t border-[#1f1b16]/8 flex items-center gap-1.5 overflow-x-auto text-xs no-scrollbar">
+          <span className="text-[#7b7266] font-medium shrink-0">ตัวอย่าง</span>
           {[
             'ข้าวมันไก่ 1 จาน 65 บาท kbank',
             'อกไก่ย่าง 150g',
@@ -2122,38 +2133,37 @@ export const FoodView: React.FC = () => {
               key={chip}
               type="button"
               onClick={() => setFoodChatInput(chip)}
-              className="px-2.5 py-1 rounded-full bg-white border border-pink-200 text-slate-700 font-semibold hover:border-pink-300 hover:text-pink-700 whitespace-nowrap cursor-pointer shrink-0"
+              className="px-2.5 py-1 rounded-lg bg-[#fdfbf7] border border-[#1f1b16]/10 text-[#5e554a] font-normal hover:text-[#1f1b16] hover:border-[#1f1b16]/25 whitespace-nowrap cursor-pointer shrink-0 transition-colors"
             >
               {chip}
             </button>
           ))}
         </div>
 
-        {/* Staged Food Photos Preview Bar (Shows selected photos & allows typing details before sending!) */}
+        {/* Staged Food Photos Preview Bar */}
         {stagedFoodPhotos.length > 0 && (
-          <div className="px-3 py-2 bg-pink-50 border-t border-pink-100 flex items-center gap-2 overflow-x-auto">
-            <span className="text-[11px] font-bold text-pink-700 shrink-0">รูปที่เลือก:</span>
+          <div className="px-3 py-2 bg-[#efe9df]/80 border-t border-[#1f1b16]/10 flex items-center gap-2 overflow-x-auto">
+            <span className="text-xs font-medium text-[#1f1b16] shrink-0">รูปที่เลือก</span>
             {stagedFoodPhotos.map((photo, idx) => (
-              <div key={idx} className="relative w-12 h-12 rounded-lg overflow-hidden border border-pink-300 shadow-2xs shrink-0 bg-slate-900">
+              <div key={idx} className="relative w-10 h-10 rounded-lg overflow-hidden border border-[#1f1b16]/15 shrink-0 bg-[#1f1b16]">
                 <img src={photo.previewUrl} alt="staged food" className="w-full h-full object-cover" />
                 <button
                   type="button"
                   onClick={() => removeStagedFoodPhoto(idx)}
-                  className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/70 hover:bg-rose-500 text-white flex items-center justify-center text-[9px] cursor-pointer"
+                  className="absolute top-0.5 right-0.5 w-4 h-4 rounded bg-[#1f1b16]/80 hover:bg-[#dc2626] text-white flex items-center justify-center cursor-pointer"
                   title="ลบรูปนี้"
                 >
-                  ✕
+                  <X size={10} strokeWidth={2} />
                 </button>
               </div>
             ))}
             <button
               type="button"
               onClick={() => foodPhotoInputRef.current?.click()}
-              className="w-12 h-12 rounded-lg border border-dashed border-pink-300 flex flex-col items-center justify-center text-pink-500 hover:bg-pink-100/50 text-[10px] shrink-0 cursor-pointer"
+              className="w-10 h-10 rounded-lg border border-dashed border-[#1f1b16]/25 flex items-center justify-center text-[#5e554a] hover:bg-[#fdfbf7] shrink-0 cursor-pointer"
               title="เพิ่มรูปมุมอื่น"
             >
-              <Plus size={14} />
-              <span>เพิ่ม</span>
+              <Plus size={14} strokeWidth={1.5} />
             </button>
           </div>
         )}
@@ -2161,27 +2171,27 @@ export const FoodView: React.FC = () => {
         {/* Chat Input Bar */}
         <form
           onSubmit={handleSendFoodChatMessage}
-          className="p-2.5 sm:p-3 bg-white border-t border-pink-100 flex items-center gap-2 shrink-0"
+          className="p-3 bg-[#fdfbf7] border-t border-[#1f1b16]/10 flex items-center gap-2 shrink-0"
         >
-          {/* Photo Upload Button */}
           <button
             type="button"
             onClick={() => foodPhotoInputRef.current?.click()}
             disabled={isFoodChatProcessing}
-            className={`p-2 sm:px-3 sm:py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs shrink-0 disabled:opacity-50 ${
+            className={`h-9 px-3 rounded-xl font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 disabled:opacity-50 ${
               stagedFoodPhotos.length > 0
-                ? 'bg-pink-500 text-white'
-                : 'bg-pink-100 hover:bg-pink-200 text-pink-800'
+                ? selectedUserKey === 'partner'
+                  ? 'bg-[#db2777] text-white'
+                  : 'bg-[#0284c7] text-white'
+                : 'bg-[#efe9df] hover:bg-[#e6dfd3] text-[#1f1b16] border border-[#1f1b16]/10'
             }`}
             title="ถ่ายรูปอาหารหรือเลือกจากอัลบั้ม"
           >
-            <Camera size={18} className={stagedFoodPhotos.length > 0 ? 'text-white' : 'text-pink-600'} />
-            <span className="hidden sm:inline">
+            <Camera size={16} strokeWidth={1.5} className={stagedFoodPhotos.length > 0 ? 'text-white' : 'text-[#5e554a]'} />
+            <span className="hidden sm:inline tabular-nums">
               {stagedFoodPhotos.length > 0 ? `รูป (${stagedFoodPhotos.length})` : 'ถ่ายรูป'}
             </span>
           </button>
 
-          {/* Text Input */}
           <input
             ref={foodChatTextInputRef}
             type="text"
@@ -2189,20 +2199,23 @@ export const FoodView: React.FC = () => {
             onChange={(e) => setFoodChatInput(e.target.value)}
             placeholder={
               stagedFoodPhotos.length > 0
-                ? "พิมพ์รายละเอียด เช่น 'กินครึ่งเดียว 50 บาท' แล้วกดส่ง..."
-                : "พิมพ์ เช่น 'ข้าวกะเพราหมูกรอบ 70 kbank' หรือส่งรูป..."
+                ? 'พิมพ์รายละเอียด เช่น กินครึ่งเดียว 50 บาท'
+                : 'พิมพ์รายการอาหาร เช่น กะเพราหมูกรอบ 70 kbank'
             }
             disabled={isFoodChatProcessing}
-            className="flex-1 px-3 py-2 bg-pink-50/40 border border-pink-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-pink-400 focus:bg-white transition"
+            className="flex-1 h-9 px-3 bg-[#efe9df]/50 border border-[#1f1b16]/10 rounded-xl text-xs sm:text-sm text-[#1f1b16] placeholder:text-[#7b7266] focus:outline-none focus:border-[#db2777] focus:bg-[#fdfbf7] transition-colors"
           />
 
-          {/* Send Button */}
           <button
             type="submit"
             disabled={(!foodChatInput.trim() && stagedFoodPhotos.length === 0) || isFoodChatProcessing}
-            className="p-2 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs shrink-0 disabled:opacity-40"
+            className={`h-9 px-3 sm:px-4 rounded-xl text-white font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 disabled:opacity-40 ${
+              selectedUserKey === 'partner'
+                ? 'bg-[#db2777] hover:bg-[#be185d]'
+                : 'bg-[#0284c7] hover:bg-[#0369a1]'
+            }`}
           >
-            <Send size={15} />
+            <Send size={15} strokeWidth={1.5} />
             <span className="hidden sm:inline">ส่ง</span>
           </button>
         </form>

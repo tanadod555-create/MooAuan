@@ -1,4 +1,5 @@
 import React from 'react';
+import { Wallet, Dumbbell } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getUserAvatar } from '../utils/mascotLevels';
 
@@ -14,120 +15,117 @@ export const PortalHubView: React.FC = () => {
 
   const isMaxnum = activeProfileKey === 'primary';
 
-  // Real-time quick snapshot for today
   const todayStr = new Date().toISOString().split('T')[0];
-  const todayTransactions = transactions.filter(t => t.date === todayStr);
+  const todayTransactions = transactions.filter((t) => t.date === todayStr);
   const todayExpenses = todayTransactions
-    .filter(t => t.type === 'EXPENSE')
+    .filter((t) => t.type === 'EXPENSE')
     .reduce((sum, t) => sum + t.amount, 0);
 
-  const todayFood = foodLogs.filter(f => f.date === todayStr);
+  const todayFood = foodLogs.filter((f) => f.date === todayStr);
   const todayKcal = todayFood.reduce((sum, f) => sum + f.kcal, 0);
 
   return (
     <div className="min-h-[80vh] px-4 py-8 max-w-3xl mx-auto flex flex-col justify-center items-center animate-fadeIn">
-      {/* Persona Toggle (Only for Maxnum & Manow) */}
+      {/* Persona Switcher */}
       {isSpecialPair && (
-        <div className="inline-flex items-center p-1 bg-white/90 rounded-full border border-pink-200/80 shadow-2xs mb-6">
+        <div className="inline-flex items-center p-1 bg-[#efe9df] rounded-xl border border-[#1f1b16]/10 mb-6">
           <button
             type="button"
             onClick={() => setActiveProfileKey('primary')}
-            className={`px-4 py-1.5 rounded-full text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`h-8 px-3.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 cursor-pointer ${
               isMaxnum
-                ? 'bg-sky-500 text-white shadow-xs'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-[#fdfbf7] text-[#1f1b16] shadow-[0_1px_2px_rgba(31,27,22,0.06)] border border-[#1f1b16]/10'
+                : 'text-[#5e554a] hover:text-[#1f1b16]'
             }`}
           >
             <img
               src={getUserAvatar('primary')}
               alt="Maxnum"
-              className="w-4 h-4 rounded-full object-cover border border-white/60"
+              className="w-4 h-4 rounded-full object-cover"
             />
-            <span>แม็กนั่ม 🏋️</span>
+            <span>แม็กนั่ม</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveProfileKey('partner')}
-            className={`px-4 py-1.5 rounded-full text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`h-8 px-3.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 cursor-pointer ${
               !isMaxnum
-                ? 'bg-pink-500 text-white shadow-xs'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-[#fdfbf7] text-[#1f1b16] shadow-[0_1px_2px_rgba(31,27,22,0.06)] border border-[#1f1b16]/10'
+                : 'text-[#5e554a] hover:text-[#1f1b16]'
             }`}
           >
             <img
               src={getUserAvatar('partner')}
               alt="Manow"
-              className="w-4 h-4 rounded-full object-cover border border-white/60"
+              className="w-4 h-4 rounded-full object-cover"
             />
-            <span>มะนาว 🌸</span>
+            <span>มะนาว</span>
           </button>
         </div>
       )}
 
-      {/* Clean Heading */}
-      <div className="text-center mb-8">
-        <h1 className="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">
-          เลือกสิ่งที่ต้องการทำวันนี้ 🐷
+      {/* Calm Header */}
+      <div className="text-center mb-8 space-y-1.5">
+        <h1 className="text-2xl sm:text-3xl font-semibold text-[#1f1b16]">
+          เลือกโหมดการใช้งานวันนี้
         </h1>
-        <p className="text-xs sm:text-sm font-semibold text-slate-400 mt-1">
-          สลับไปมาระหว่างฟิตเนสและการเงินได้ตลอดเวลาที่มุมบนขวา
+        <p className="text-sm font-normal text-[#5e554a]">
+          สลับระหว่างฟิตเนสและการเงินได้ตลอดเวลาจากแถบด้านบน
         </p>
       </div>
 
-      {/* The 2 Main Choices: Fit vs Setthi */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full max-w-2xl">
-        {/* Choice 1: หมูอ้วนฟิต */}
+      {/* Two Main Modes */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl">
+        {/* Mode 1: MooAuan Fit */}
         <button
           type="button"
           onClick={() => setActiveWorld('fit')}
-          className={`group rounded-3xl p-6 sm:p-7 flex flex-col items-center text-center cursor-pointer transition-all duration-200 hover:-translate-y-1 active:translate-y-0 text-left border-2 shadow-md ${
-            isMaxnum
-              ? 'bg-gradient-to-b from-white to-sky-50/60 border-sky-200 hover:border-sky-300 shadow-sky-100/60 hover:shadow-sky-200/80'
-              : 'bg-gradient-to-b from-white to-pink-50/60 border-pink-200 hover:border-pink-300 shadow-pink-100/60 hover:shadow-pink-200/80'
-          }`}
+          className="group rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer transition-colors bg-[#fdfbf7] border border-[#1f1b16]/10 hover:border-[#1f1b16]/25 shadow-[0_1px_2px_rgba(31,27,22,0.05)] active:scale-[0.98]"
         >
-          {/* Mascot Illustration */}
-          <div className="w-24 h-24 rounded-3xl overflow-hidden border-2 border-white shadow-md bg-white p-1 mb-4 group-hover:scale-105 transition-transform">
+          <div className="w-20 h-20 rounded-xl overflow-hidden border border-[#1f1b16]/10 bg-[#efe9df] p-1 mb-4">
             <img
               src={getUserAvatar(activeProfileKey)}
-              alt="Fit Piggy"
-              className="w-full h-full object-cover rounded-2xl"
+              alt="หมูอ้วนฟิต"
+              className="w-full h-full object-cover rounded-lg"
             />
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight mb-1">
-            หมูอ้วนฟิต 🏋️‍♂️
-          </h2>
-          <p className="text-xs font-bold text-slate-500 mb-4">
-            เวทเทรนนิ่ง คาร์ดิโอ & นับแคลอรี่
+          <div className="flex items-center gap-1.5 mb-1">
+            <Dumbbell size={16} strokeWidth={1.5} className={isMaxnum ? 'text-[#0284c7]' : 'text-[#db2777]'} />
+            <h2 className="text-lg font-semibold text-[#1f1b16]">
+              หมูอ้วนฟิต
+            </h2>
+          </div>
+          <p className="text-xs font-normal text-[#5e554a] mb-4">
+            เวทเทรนนิ่ง คาร์ดิโอ และนับแคลอรี
           </p>
 
-          {/* Today Snapshot Pill */}
-          <div className="px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 text-[11px] font-mono font-bold text-slate-600 shadow-2xs">
+          <div className="px-3 py-1 rounded-lg bg-[#efe9df] border border-[#1f1b16]/8 text-xs font-medium tabular-nums text-[#1f1b16]">
             วันนี้ {Math.round(todayKcal).toLocaleString()} kcal
           </div>
         </button>
 
-        {/* Choice 2: หมูอ้วนเศรษฐี */}
+        {/* Mode 2: Setthi MooAuan */}
         <button
           type="button"
           onClick={() => setActiveWorld('setthi')}
-          className="group rounded-3xl p-6 sm:p-7 flex flex-col items-center text-center cursor-pointer transition-all duration-200 hover:-translate-y-1 active:translate-y-0 text-left border-2 border-amber-200 hover:border-amber-300 bg-gradient-to-b from-white to-amber-50/60 shadow-md shadow-amber-100/60 hover:shadow-amber-200/80"
+          className="group rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer transition-colors bg-[#fdfbf7] border border-[#1f1b16]/10 hover:border-[#1f1b16]/25 shadow-[0_1px_2px_rgba(31,27,22,0.05)] active:scale-[0.98]"
         >
-          {/* Mascot Illustration */}
-          <div className="w-24 h-24 rounded-3xl overflow-hidden border-2 border-amber-200 shadow-md bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center text-4xl mb-4 group-hover:scale-105 transition-transform">
-            🐷💰
+          <div className="w-20 h-20 rounded-xl border border-[#1f1b16]/10 bg-[#fef3c7]/60 flex items-center justify-center mb-4">
+            <Wallet size={32} strokeWidth={1.5} className="text-[#b45309]" />
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight mb-1">
-            หมูอ้วนเศรษฐี 💰
-          </h2>
-          <p className="text-xs font-bold text-slate-500 mb-4">
-            บันทึกรายรับ-รายจ่าย & สแกนสลิป
+          <div className="flex items-center gap-1.5 mb-1">
+            <Wallet size={16} strokeWidth={1.5} className="text-[#d97706]" />
+            <h2 className="text-lg font-semibold text-[#1f1b16]">
+              หมูอ้วนเศรษฐี
+            </h2>
+          </div>
+          <p className="text-xs font-normal text-[#5e554a] mb-4">
+            บันทึกรายรับ รายจ่าย และสแกนสลิป
           </p>
 
-          {/* Today Snapshot Pill */}
-          <div className="px-3.5 py-1.5 rounded-full bg-white border border-amber-200/80 text-[11px] font-mono font-bold text-amber-800 shadow-2xs">
+          <div className="px-3 py-1 rounded-lg bg-[#efe9df] border border-[#1f1b16]/8 text-xs font-medium tabular-nums text-[#1f1b16]">
             ใช้ไป ฿{todayExpenses.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 })} วันนี้
           </div>
         </button>

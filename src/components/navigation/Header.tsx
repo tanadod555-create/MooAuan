@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { Users, Flame } from 'lucide-react';
+import { Users, Flame, Dumbbell, Wallet } from 'lucide-react';
 import { getUserAvatar, calculatePigEvolution } from '../../utils/mascotLevels';
 
 interface HeaderProps {
@@ -28,21 +28,17 @@ export const Header: React.FC<HeaderProps> = ({
   const evolution = calculatePigEvolution(workoutHistory || [], activeWorkout !== null);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b-2 border-pink-100/90 shadow-2xs px-3 sm:px-6 py-2.5 transition-all duration-300 w-full">
-      <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
-        {/* Left: Avatar & MooAuan Brand (Tap to go to Home Portal) */}
-        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+    <header className="sticky top-0 z-40 bg-[#fdfbf7]/95 backdrop-blur-md border-b border-[#1f1b16]/10 px-4 sm:px-6 h-14 flex items-center w-full">
+      <div className="max-w-4xl mx-auto w-full flex items-center justify-between gap-3">
+        {/* Left: Avatar & Product Name */}
+        <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onOpenProfileModal}
-            className={`relative flex items-center justify-center p-0.5 rounded-2xl border-2 transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-xs shrink-0 ${
-              isMaxnum
-                ? 'bg-sky-100/80 border-sky-300'
-                : 'bg-pink-100/80 border-pink-300'
-            }`}
-            title="แตะเพื่อจัดการโปรไฟล์ หรือ สลับบัญชี"
+            className="relative flex items-center justify-center p-0.5 rounded-xl border border-[#1f1b16]/10 bg-[#efe9df] transition-colors hover:border-[#1f1b16]/25 active:scale-[0.98] cursor-pointer shrink-0"
+            title="จัดการโปรไฟล์หรือสลับบัญชี"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-2xs flex items-center justify-center bg-white/90">
+            <div className="w-8 h-8 rounded-[10px] overflow-hidden bg-[#fdfbf7]">
               <img
                 src={getUserAvatar(activeProfileKey)}
                 alt={currentProfile.name}
@@ -50,76 +46,71 @@ export const Header: React.FC<HeaderProps> = ({
               />
             </div>
             <span
-              className={`absolute -bottom-1 -right-1 text-[9px] font-black px-1 rounded-full text-white ring-2 ring-white shadow-2xs ${
-                isMaxnum ? 'bg-sky-500' : 'bg-pink-500'
+              className={`absolute -bottom-1 -right-1 text-[10px] font-medium tabular-nums px-1 rounded text-white ring-2 ring-[#fdfbf7] ${
+                isMaxnum ? 'bg-[#0284c7]' : 'bg-[#db2777]'
               }`}
             >
               L{evolution.level}
             </span>
           </button>
 
-          {/* Logo & Name: Tap to return to Home Portal */}
           <button
             type="button"
             onClick={() => setActiveWorld('portal')}
-            className="text-left cursor-pointer min-w-0 group hover:opacity-85 transition"
-            title="แตะเพื่อกลับไปหน้าเลือกระบบ (Home)"
+            className="text-left cursor-pointer min-w-0 hover:opacity-80 transition-opacity"
+            title="กลับไปหน้าหลัก"
           >
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <h1 className="font-black text-sm sm:text-base text-slate-800 tracking-tight flex items-center gap-1 leading-tight truncate">
-                <span>หมูอ้วน 🐷</span>
+            <div className="flex items-center gap-2">
+              <h1 className="font-semibold text-base text-[#1f1b16] leading-tight truncate">
+                หมูอ้วน
               </h1>
               {evolution.streakWeeks > 0 && (
-                <span className="hidden xs:inline-flex sm:inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full bg-orange-100/90 border border-orange-200 text-orange-700 text-[10px] font-black">
-                  <Flame size={10} className="text-orange-500" />
-                  {evolution.streakWeeks} วีค
+                <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#efe9df] border border-[#1f1b16]/10 text-[#5e554a] text-[11px] font-medium tabular-nums">
+                  <Flame size={12} strokeWidth={1.5} className="text-[#d97706]" />
+                  {evolution.streakWeeks} สัปดาห์
                 </span>
               )}
             </div>
-            <p className="text-xs font-bold text-slate-500 flex items-center gap-1 truncate mt-0.5">
-              <span className={`truncate ${isMaxnum ? 'text-sky-600' : 'text-pink-600'}`}>
-                {currentAccount ? currentAccount.name : currentProfile.name}
-              </span>
+            <p className="text-xs font-normal text-[#5e554a] truncate">
+              {currentAccount ? currentAccount.name : currentProfile.name}
             </p>
           </button>
         </div>
 
-        {/* Right: Clean, Dedicated World Switcher (ฟิต ↔️ เศรษฐี) + Quick Persona Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Segmented World Switcher: 🏋️ ฟิต | 💰 เศรษฐี */}
-          <div className="inline-flex items-center p-1 bg-slate-100/90 rounded-2xl border border-slate-200/90 shadow-2xs">
+        {/* Right: Quiet Segmented World Switcher + Persona Switch */}
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="inline-flex items-center p-1 bg-[#efe9df] rounded-xl border border-[#1f1b16]/10">
             <button
               type="button"
               onClick={() => setActiveWorld('fit')}
-              className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer select-none active:scale-95 ${
+              className={`h-7 px-2.5 sm:px-3 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer select-none ${
                 activeWorld === 'fit'
                   ? isMaxnum
-                    ? 'bg-sky-500 text-white shadow-xs'
-                    : 'bg-pink-500 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                    ? 'bg-[#0284c7] text-white'
+                    : 'bg-[#db2777] text-white'
+                  : 'text-[#5e554a] hover:text-[#1f1b16]'
               }`}
-              title="สลับไป หมูอ้วนฟิต (ออกกำลังกาย & อาหาร)"
+              title="สลับไป หมูอ้วนฟิต"
             >
-              <span>🏋️</span>
-              <span className="text-[12px] sm:text-xs">ฟิต</span>
+              <Dumbbell size={14} strokeWidth={1.5} />
+              <span>ฟิต</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveWorld('setthi')}
-              className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer select-none active:scale-95 ${
+              className={`h-7 px-2.5 sm:px-3 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer select-none ${
                 activeWorld === 'setthi'
-                  ? 'bg-amber-500 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                  ? 'bg-[#d97706] text-white'
+                  : 'text-[#5e554a] hover:text-[#1f1b16]'
               }`}
-              title="สลับไป หมูอ้วนเศรษฐี (รายรับ-รายจ่าย & สแกนสลิป)"
+              title="สลับไป หมูอ้วนเศรษฐี"
             >
-              <span>💰</span>
-              <span className="text-[12px] sm:text-xs">เศรษฐี</span>
+              <Wallet size={14} strokeWidth={1.5} />
+              <span>เศรษฐี</span>
             </button>
           </div>
 
-          {/* Quick Switch Persona for Special Pair (Maxnum & Manow) */}
           {isSpecialPair && (
             <button
               type="button"
@@ -128,15 +119,11 @@ export const Header: React.FC<HeaderProps> = ({
                 const targetUser = targetKey === 'partner' ? 'manow' : 'maxnum';
                 loginWithCredentials(targetUser, targetUser);
               }}
-              className={`px-2.5 py-1.5 text-xs font-bold rounded-xl flex items-center gap-1 cursor-pointer border shadow-2xs transition-all active:scale-95 ${
-                isMaxnum
-                  ? 'bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-100'
-                  : 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100'
-              }`}
-              title={`คลิกเพื่อสลับเป็น ${isMaxnum ? 'มะนาว 🌸' : 'แม็กนั่ม 🏋️‍♂️'}`}
+              className="h-9 px-2.5 text-xs font-medium rounded-xl flex items-center gap-1.5 cursor-pointer bg-[#efe9df] text-[#1f1b16] border border-[#1f1b16]/10 hover:bg-[#e6dfd3] transition-colors"
+              title={`สลับเป็น ${isMaxnum ? 'มะนาว' : 'แม็กนั่ม'}`}
             >
-              <Users size={13} />
-              <span className="hidden sm:inline font-black">{isMaxnum ? 'มะนาว' : 'แม็กนั่ม'}</span>
+              <Users size={15} strokeWidth={1.5} className="text-[#5e554a]" />
+              <span className="hidden sm:inline">{isMaxnum ? 'มะนาว' : 'แม็กนั่ม'}</span>
             </button>
           )}
         </div>

@@ -29,6 +29,11 @@ import {
   Send,
   Loader2,
   Image as ImageIcon,
+  Wallet,
+  Clock,
+  Pencil,
+  Tag,
+  CheckCircle2,
 } from 'lucide-react';
 import { getUserAvatar } from '../utils/mascotLevels';
 
@@ -754,47 +759,47 @@ export const SetthiMooAuanView: React.FC = () => {
         className="hidden"
       />
 
-      {/* Top World Header Pill */}
-      <div className="flex items-center justify-between p-2.5 sm:p-3 bg-white/95 backdrop-blur-md rounded-2xl border border-amber-200/90 shadow-2xs">
-        <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center text-xl shadow-2xs border border-amber-300">
-            🐷💰
+      {/* Top World Header */}
+      <div className="flex items-center justify-between p-3 sm:p-4 bg-[#fdfbf7] rounded-2xl border border-[#1f1b16]/10 shadow-[0_1px_2px_rgba(31,27,22,0.05)]">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-xl bg-[#fef3c7]/70 border border-[#1f1b16]/10 flex items-center justify-center shrink-0">
+            <Wallet size={20} strokeWidth={1.5} className="text-[#b45309]" />
           </div>
-          <div>
-            <h2 className="text-sm sm:text-base font-black text-slate-800 leading-tight">
+          <div className="min-w-0">
+            <h2 className="text-sm sm:text-base font-semibold text-[#1f1b16] leading-tight truncate">
               หมูอ้วนเศรษฐี
             </h2>
-            <p className="text-[11px] font-bold text-slate-500">
-              {isMaxnum ? 'กระเป๋าแม็กนั่ม 🏋️' : 'กระเป๋ามะนาว 🌸'} • ยอดใช้เดือนนี้ ฿{monthExpense.toLocaleString('th-TH', { maximumFractionDigits: 0 })}
+            <p className="text-xs font-normal text-[#5e554a] tabular-nums truncate">
+              {isMaxnum ? 'กระเป๋าแม็กนั่ม' : 'กระเป๋ามะนาว'} · ใช้ไปเดือนนี้ ฿{monthExpense.toLocaleString('th-TH', { maximumFractionDigits: 0 })}
             </p>
           </div>
         </div>
 
-        {/* 2 Clean Sub-Tabs: Chat vs Dashboard */}
-        <div className="inline-flex items-center p-0.5 bg-slate-100 rounded-xl border border-slate-200 shadow-2xs">
+        {/* 2 Sub-Tabs: Chat vs Dashboard */}
+        <div className="inline-flex items-center p-1 bg-[#efe9df] rounded-xl border border-[#1f1b16]/10 shrink-0">
           <button
             type="button"
             onClick={() => setSubTab('chat')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
               subTab === 'chat'
-                ? 'bg-amber-500 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#d97706] text-white'
+                : 'text-[#5e554a] hover:text-[#1f1b16]'
             }`}
           >
-            <MessageCircle size={13} />
+            <MessageCircle size={14} strokeWidth={1.5} />
             <span>แชทช่วยจด</span>
           </button>
           <button
             type="button"
             onClick={() => setSubTab('dashboard')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
               subTab === 'dashboard'
-                ? 'bg-amber-500 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#d97706] text-white'
+                : 'text-[#5e554a] hover:text-[#1f1b16]'
             }`}
           >
-            <PieChart size={13} />
-            <span>ภาพรวม & รายการ</span>
+            <PieChart size={14} strokeWidth={1.5} />
+            <span>ภาพรวม</span>
           </button>
         </div>
       </div>
@@ -809,11 +814,11 @@ export const SetthiMooAuanView: React.FC = () => {
             setModalSlipError(null);
             setShowSlipModal(true);
           }}
-          className="py-2.5 px-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-2xs active:scale-95 transition cursor-pointer"
-          title="แนบรูปสลิป + พิมพ์รายละเอียดก่อนสแกน"
+          className="h-10 px-3 rounded-xl bg-[#d97706] hover:bg-[#b45309] text-white font-medium text-xs flex items-center justify-center gap-2 shadow-[0_1px_2px_rgba(31,27,22,0.06)] active:scale-[0.98] transition-colors cursor-pointer"
+          title="แนบรูปสลิปพร้อมพิมพ์รายละเอียด"
         >
-          <Camera size={16} className="shrink-0" />
-          <span className="truncate">สแกนสลิป (+โน้ต)</span>
+          <Camera size={16} strokeWidth={1.5} className="shrink-0" />
+          <span className="truncate">สแกนสลิป</span>
         </button>
 
         <button
@@ -822,20 +827,20 @@ export const SetthiMooAuanView: React.FC = () => {
             setAiQuickError(null);
             setShowAiQuickModal(true);
           }}
-          className="py-2.5 px-2 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-2xs active:scale-95 transition cursor-pointer"
+          className="h-10 px-3 rounded-xl bg-[#efe9df] hover:bg-[#e6dfd3] border border-[#1f1b16]/10 text-[#1f1b16] font-medium text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition-colors cursor-pointer"
           title="พิมพ์ข้อความบอก AI ให้บันทึกรายการ"
         >
-          <Sparkles size={16} className="shrink-0" />
-          <span className="truncate">พิมพ์บอก AI</span>
+          <Sparkles size={16} strokeWidth={1.5} className="shrink-0 text-[#5e554a]" />
+          <span className="truncate">พิมพ์สั่ง AI</span>
         </button>
 
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="py-2.5 px-2 rounded-2xl bg-white hover:bg-amber-50 border border-amber-200 text-slate-700 font-black text-xs flex items-center justify-center gap-1.5 shadow-2xs active:scale-95 transition cursor-pointer"
+          className="h-10 px-3 rounded-xl bg-[#fdfbf7] hover:bg-[#efe9df] border border-[#1f1b16]/10 text-[#1f1b16] font-medium text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition-colors cursor-pointer"
           title="กรอกรายรับ-รายจ่ายเอง"
         >
-          <Plus size={16} className="shrink-0 text-amber-600 stroke-[2.5]" />
+          <Plus size={16} strokeWidth={1.5} className="shrink-0 text-[#5e554a]" />
           <span className="truncate">จดรายการเอง</span>
         </button>
       </div>
@@ -844,9 +849,9 @@ export const SetthiMooAuanView: React.FC = () => {
       {/* SUBTAB 1: CHAT-FIRST INTERFACE (Slip upload in chat) */}
       {/* ======================================================== */}
       {subTab === 'chat' && (
-        <div className="bg-white rounded-3xl border-2 border-amber-200 shadow-sm overflow-hidden flex flex-col h-[70vh] sm:h-[72vh]">
+        <div className="bg-[#fdfbf7] rounded-2xl border border-[#1f1b16]/10 shadow-[0_1px_2px_rgba(31,27,22,0.05)] overflow-hidden flex flex-col h-[70vh] sm:h-[72vh]">
           {/* Chat Messages Stream */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 overscroll-contain">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 overscroll-contain">
             {chatMessages.map((msg) => (
               <div
                 key={msg.id}
@@ -856,8 +861,8 @@ export const SetthiMooAuanView: React.FC = () => {
               >
                 {/* Bot Avatar */}
                 {msg.sender === 'bot' && (
-                  <div className="w-8 h-8 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-base shrink-0 shadow-2xs mt-1">
-                    🐷
+                  <div className="w-8 h-8 rounded-lg bg-[#efe9df] border border-[#1f1b16]/10 flex items-center justify-center shrink-0 mt-1">
+                    <Wallet size={16} strokeWidth={1.5} className="text-[#b45309]" />
                   </div>
                 )}
 
@@ -865,8 +870,8 @@ export const SetthiMooAuanView: React.FC = () => {
                 <div
                   className={`max-w-[85%] sm:max-w-[75%] rounded-2xl p-3 text-xs sm:text-sm ${
                     msg.sender === 'user'
-                      ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-tr-xs shadow-xs'
-                      : 'bg-slate-50 border border-slate-200/90 text-slate-800 rounded-tl-xs shadow-2xs space-y-2'
+                      ? 'bg-[#1f1b16] text-[#fdfbf7] rounded-tr-sm'
+                      : 'bg-[#efe9df]/60 border border-[#1f1b16]/8 text-[#1f1b16] rounded-tl-sm space-y-2'
                   }`}
                 >
                   {/* Uploaded Slip Images (If any) */}
@@ -875,7 +880,7 @@ export const SetthiMooAuanView: React.FC = () => {
                       {msg.images.map((imgUrl, idx) => (
                         <div
                           key={idx}
-                          className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl overflow-hidden border border-white/40 shadow-xs bg-slate-800"
+                          className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl overflow-hidden border border-[#1f1b16]/10 bg-[#1f1b16]"
                         >
                           <img
                             src={imgUrl}
@@ -888,48 +893,53 @@ export const SetthiMooAuanView: React.FC = () => {
                   )}
 
                   {/* Message Text */}
-                  {msg.text && <p className="leading-relaxed font-medium">{msg.text}</p>}
+                  {msg.text && <p className="leading-relaxed font-normal">{msg.text}</p>}
 
                   {/* Receipt Card when a Transaction is recorded */}
                   {msg.transaction && (
-                    <div className="bg-white rounded-xl p-3 border border-amber-200 shadow-2xs space-y-2 mt-1">
-                      <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="text-base">
-                            {getCategoryInfo(msg.transaction.category, msg.transaction.type).icon}
-                          </span>
-                          <span className="font-extrabold text-slate-800 truncate text-xs">
+                    <div className="bg-[#fdfbf7] rounded-xl p-3 border border-[#1f1b16]/10 space-y-2 mt-1">
+                      <div className="flex items-center justify-between gap-2 border-b border-[#1f1b16]/8 pb-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="w-2 h-2 rounded-full bg-[#d97706] shrink-0" />
+                          <span className="font-semibold text-[#1f1b16] truncate text-xs">
                             {msg.transaction.merchant}
                           </span>
                         </div>
                         <span
-                          className={`font-mono font-black text-sm ${
-                            msg.transaction.type === 'INCOME' ? 'text-emerald-600' : 'text-rose-500'
+                          className={`font-mono font-medium tabular-nums text-sm ${
+                            msg.transaction.type === 'INCOME' ? 'text-[#16a34a]' : 'text-[#dc2626]'
                           }`}
                         >
                           {msg.transaction.type === 'INCOME' ? '+' : '-'}฿{msg.transaction.amount.toLocaleString()}
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between text-[11px] text-slate-500 font-semibold">
-                        <span>💳 {msg.transaction.wallet}</span>
-                        <span>🏷️ {msg.transaction.category}</span>
+                      <div className="flex items-center justify-between text-[11px] text-[#5e554a] font-normal">
+                        <span className="flex items-center gap-1">
+                          <Wallet size={12} strokeWidth={1.5} className="text-[#7b7266]" />
+                          {msg.transaction.wallet}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Tag size={12} strokeWidth={1.5} className="text-[#7b7266]" />
+                          {msg.transaction.category}
+                        </span>
                       </div>
 
                       {/* Sync & Dual-Log Indicators */}
-                      <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-slate-100 text-[10px]">
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold flex items-center gap-1">
-                          <span>🟢 ซิงค์กับ Google Sheet แล้ว</span>
+                      <div className="flex items-center gap-2 flex-wrap pt-1.5 border-t border-[#1f1b16]/8 text-[11px]">
+                        <span className="inline-flex items-center gap-1 text-[#16a34a] font-medium">
+                          <CheckCircle2 size={12} strokeWidth={1.5} />
+                          <span>ซิงค์ Google Sheet แล้ว</span>
                         </span>
 
                         {msg.foodKcal && (
                           <button
                             type="button"
                             onClick={() => setActiveWorld('fit')}
-                            className="px-2 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-200 font-bold hover:bg-pink-100 transition cursor-pointer flex items-center gap-1"
-                            title="แตะเพื่อเปิดดูในหมูอ้วนฟิต"
+                            className="px-2 py-0.5 rounded-md bg-[#efe9df] text-[#1f1b16] border border-[#1f1b16]/10 font-medium hover:bg-[#e6dfd3] transition-colors cursor-pointer tabular-nums"
+                            title="เปิดดูในหมูอ้วนฟิต"
                           >
-                            <span>🍱 ลงฟิตแล้ว ({msg.foodKcal} kcal) ➜</span>
+                            ลงฟิตแล้ว ({msg.foodKcal} kcal)
                           </button>
                         )}
                       </div>
@@ -938,8 +948,8 @@ export const SetthiMooAuanView: React.FC = () => {
 
                   {/* Timestamp */}
                   <span
-                    className={`block text-[10px] mt-1 text-right ${
-                      msg.sender === 'user' ? 'text-amber-100' : 'text-slate-400'
+                    className={`block text-[10px] mt-1 text-right tabular-nums ${
+                      msg.sender === 'user' ? 'text-[#fdfbf7]/70' : 'text-[#7b7266]'
                     }`}
                   >
                     {msg.createdAt}
@@ -948,74 +958,77 @@ export const SetthiMooAuanView: React.FC = () => {
               </div>
             ))}
 
-            {/* Processing / Scanning Indicator */}
+            {/* Processing Indicator */}
             {isProcessing && (
-              <div className="flex gap-2.5 justify-start items-center animate-pulse">
-                <div className="w-8 h-8 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-base shrink-0 shadow-2xs">
-                  🐷
+              <div className="flex gap-2.5 justify-start items-center">
+                <div className="w-8 h-8 rounded-lg bg-[#efe9df] border border-[#1f1b16]/10 flex items-center justify-center shrink-0">
+                  <Wallet size={16} strokeWidth={1.5} className="text-[#b45309]" />
                 </div>
-                <div className="bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2 text-xs font-bold text-amber-800 flex items-center gap-2">
-                  <Loader2 size={14} className="animate-spin text-amber-600" />
-                  <span>{processingStatus || 'หมูอ้วนกำลังคิด...'}</span>
+                <div className="bg-[#efe9df] border border-[#1f1b16]/10 rounded-xl px-3.5 py-2 text-xs font-medium text-[#1f1b16] flex items-center gap-2">
+                  <Loader2 size={14} className="animate-spin text-[#d97706]" />
+                  <span>{processingStatus || 'กำลังประมวลผล...'}</span>
                 </div>
               </div>
             )}
 
-            {/* Live Pending Draft Bubble (Shows image staged in chat with real-time typed text!) */}
+            {/* Live Pending Draft Bubble */}
             {stagedSlips.length > 0 && (
               <div className="flex gap-2.5 justify-end animate-fadeIn">
-                <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl p-3 text-xs sm:text-sm bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-dashed border-amber-400 text-amber-950 rounded-tr-xs shadow-md space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px] font-black text-amber-900 pb-1.5 border-b border-amber-200/70">
+                <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl p-3 text-xs sm:text-sm bg-[#efe9df]/70 border border-dashed border-[#d97706]/50 text-[#1f1b16] rounded-tr-sm space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-medium text-[#1f1b16] pb-1.5 border-b border-[#1f1b16]/10">
                     <span className="flex items-center gap-1.5">
-                      <span>📸 แนบรูปสลิปแล้ว ({stagedSlips.length} รูป)</span>
+                      <Camera size={14} strokeWidth={1.5} className="text-[#b45309]" />
+                      <span className="tabular-nums">แนบสลิปแล้ว {stagedSlips.length} รูป</span>
                     </span>
-                    <span className="text-[10px] text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded-full font-bold animate-pulse">
-                      ค้างไว้รอส่ง ⏳
+                    <span className="inline-flex items-center gap-1 text-[11px] text-[#5e554a] bg-[#fdfbf7] px-2 py-0.5 rounded-md border border-[#1f1b16]/10">
+                      <Clock size={11} strokeWidth={1.5} />
+                      รอส่ง
                     </span>
                   </div>
 
-                  {/* Grid of staged slip images with clear remove buttons */}
+                  {/* Grid of staged slip images */}
                   <div className="flex gap-2 flex-wrap">
                     {stagedSlips.map((st, idx) => (
                       <div
                         key={idx}
-                        className="relative w-20 h-28 sm:w-24 sm:h-32 rounded-xl overflow-hidden border-2 border-amber-300 shadow-sm bg-slate-900 shrink-0"
+                        className="relative w-20 h-28 sm:w-24 sm:h-32 rounded-xl overflow-hidden border border-[#1f1b16]/15 bg-[#1f1b16] shrink-0"
                       >
                         <img src={st.previewUrl} alt="Staged slip" className="w-full h-full object-cover" />
                         <button
                           type="button"
                           onClick={() => removeStagedSlip(idx)}
-                          className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 hover:bg-rose-500 text-white flex items-center justify-center text-[10px] font-bold cursor-pointer shadow-md transition"
+                          className="absolute top-1 right-1 w-5 h-5 rounded-md bg-[#1f1b16]/80 hover:bg-[#dc2626] text-white flex items-center justify-center cursor-pointer transition-colors"
                           title="ลบรูปสลิปนี้"
                         >
-                          ✕
+                          <X size={12} strokeWidth={2} />
                         </button>
                       </div>
                     ))}
                   </div>
 
                   {/* Live typing text preview */}
-                  <div className="bg-white/90 p-2.5 rounded-xl border border-amber-200/80 shadow-2xs">
+                  <div className="bg-[#fdfbf7] p-2.5 rounded-xl border border-[#1f1b16]/10">
                     {chatInputText.trim() ? (
-                      <div className="space-y-1">
-                        <span className="text-[10px] font-bold text-amber-700 block">ข้อความกำกับ:</span>
-                        <p className="font-bold text-slate-800 text-xs sm:text-sm break-words leading-relaxed">
+                      <div className="space-y-0.5">
+                        <span className="text-[11px] font-medium text-[#7b7266] block">ข้อความกำกับ</span>
+                        <p className="font-medium text-[#1f1b16] text-xs sm:text-sm break-words leading-relaxed">
                           {chatInputText}
                         </p>
                       </div>
                     ) : (
-                      <p className="text-[11px] text-amber-700 italic flex items-center gap-1.5">
-                        <span>✏️ พิมพ์รายละเอียดสลิปในช่องด้านล่าง (เช่น "หาร 3 คน 60 kbank") แล้วกดส่ง 🚀</span>
+                      <p className="text-xs text-[#5e554a] flex items-center gap-1.5">
+                        <Pencil size={12} strokeWidth={1.5} className="shrink-0 text-[#7b7266]" />
+                        <span>พิมพ์รายละเอียดสลิปด้านล่าง (เช่น หาร 3 คน) แล้วกดส่ง</span>
                       </p>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between pt-0.5 text-[10px] text-amber-700">
-                    <span>กดปุ่ม "ส่ง" ด้านล่างเมื่อพิมพ์เสร็จ</span>
+                  <div className="flex items-center justify-between pt-0.5 text-[11px] text-[#7b7266]">
+                    <span>กดปุ่มส่งด้านล่างเมื่อพิมพ์เสร็จ</span>
                     <button
                       type="button"
                       onClick={() => setStagedSlips([])}
-                      className="text-rose-600 hover:underline font-bold cursor-pointer"
+                      className="text-[#dc2626] hover:underline font-medium cursor-pointer"
                     >
                       ยกเลิกรูปทั้งหมด
                     </button>
@@ -1028,8 +1041,8 @@ export const SetthiMooAuanView: React.FC = () => {
           </div>
 
           {/* Quick Prompt Chips */}
-          <div className="px-3 py-1.5 bg-slate-50 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto text-[11px] no-scrollbar">
-            <span className="text-slate-400 font-bold shrink-0">ด่วน:</span>
+          <div className="px-3 py-2 bg-[#efe9df]/50 border-t border-[#1f1b16]/8 flex items-center gap-1.5 overflow-x-auto text-xs no-scrollbar">
+            <span className="text-[#7b7266] font-medium shrink-0">ตัวอย่าง</span>
             {[
               'กินข้าวมันไก่ 60 kbank',
               'กาแฟ 55 บาท',
@@ -1041,39 +1054,39 @@ export const SetthiMooAuanView: React.FC = () => {
                 key={chip}
                 type="button"
                 onClick={() => setChatInputText(chip)}
-                className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 font-semibold hover:border-amber-300 hover:text-amber-800 whitespace-nowrap cursor-pointer shrink-0"
+                className="px-2.5 py-1 rounded-lg bg-[#fdfbf7] border border-[#1f1b16]/10 text-[#5e554a] font-normal hover:text-[#1f1b16] hover:border-[#1f1b16]/25 whitespace-nowrap cursor-pointer shrink-0 transition-colors"
               >
                 {chip}
               </button>
             ))}
           </div>
 
-          {/* Staged Slip Previews Bar (Upload + Type details before Send!) */}
+          {/* Staged Slip Previews Bar */}
           {stagedSlips.length > 0 && (
-            <div className="p-2.5 bg-amber-50/90 border-t border-amber-200 flex items-center gap-2 overflow-x-auto animate-fadeIn">
-              <span className="text-[11px] font-bold text-amber-900 shrink-0">
-                แนบสลิป ({stagedSlips.length}):
+            <div className="px-3 py-2 bg-[#efe9df]/80 border-t border-[#1f1b16]/10 flex items-center gap-2 overflow-x-auto animate-fadeIn">
+              <span className="text-xs font-medium text-[#1f1b16] tabular-nums shrink-0">
+                แนบสลิป ({stagedSlips.length})
               </span>
               <div className="flex items-center gap-2">
                 {stagedSlips.map((st, idx) => (
                   <div
                     key={idx}
-                    className="relative w-12 h-16 rounded-lg overflow-hidden border border-amber-300 shadow-2xs shrink-0 bg-slate-800"
+                    className="relative w-10 h-12 rounded-lg overflow-hidden border border-[#1f1b16]/15 shrink-0 bg-[#1f1b16]"
                   >
                     <img src={st.previewUrl} alt="Staged slip" className="w-full h-full object-cover" />
                     <button
                       type="button"
                       onClick={() => removeStagedSlip(idx)}
-                      className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/70 hover:bg-rose-500 text-white flex items-center justify-center text-[9px] cursor-pointer"
+                      className="absolute top-0.5 right-0.5 w-4 h-4 rounded bg-[#1f1b16]/80 hover:bg-[#dc2626] text-white flex items-center justify-center cursor-pointer"
                       title="ลบสลิปนี้"
                     >
-                      ✕
+                      <X size={10} strokeWidth={2} />
                     </button>
                   </div>
                 ))}
               </div>
-              <span className="text-[10px] text-amber-700 italic">
-                (พิมพ์รายละเอียด เช่น "หาร 3 คน" แล้วกดส่งได้เลย)
+              <span className="text-xs text-[#5e554a]">
+                พิมพ์รายละเอียดด้านล่างแล้วกดส่ง
               </span>
             </div>
           )}
@@ -1081,27 +1094,25 @@ export const SetthiMooAuanView: React.FC = () => {
           {/* Chat Input Bar */}
           <form
             onSubmit={handleChatSubmit}
-            className="p-2.5 sm:p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0"
+            className="p-3 bg-[#fdfbf7] border-t border-[#1f1b16]/10 flex items-center gap-2 shrink-0"
           >
-            {/* Camera / Slip Upload Button */}
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isProcessing}
-              className={`p-2 sm:px-3 sm:py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs shrink-0 disabled:opacity-50 ${
+              className={`h-9 px-3 rounded-xl font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 disabled:opacity-50 ${
                 stagedSlips.length > 0
-                  ? 'bg-amber-500 text-white'
-                  : 'bg-amber-100 hover:bg-amber-200 text-amber-800'
+                  ? 'bg-[#d97706] text-white'
+                  : 'bg-[#efe9df] hover:bg-[#e6dfd3] text-[#1f1b16] border border-[#1f1b16]/10'
               }`}
-              title="แนบรูปสลิปโอนเงิน (เลือกได้หลายรูป)"
+              title="แนบรูปสลิปโอนเงิน"
             >
-              <Camera size={18} className={stagedSlips.length > 0 ? 'text-white' : 'text-amber-700'} />
-              <span className="hidden sm:inline">
+              <Camera size={16} strokeWidth={1.5} className={stagedSlips.length > 0 ? 'text-white' : 'text-[#5e554a]'} />
+              <span className="hidden sm:inline tabular-nums">
                 {stagedSlips.length > 0 ? `แนบแล้ว (${stagedSlips.length})` : 'แนบสลิป'}
               </span>
             </button>
 
-            {/* Text Input */}
             <input
               ref={chatTextInputRef}
               type="text"
@@ -1109,20 +1120,19 @@ export const SetthiMooAuanView: React.FC = () => {
               onChange={(e) => setChatInputText(e.target.value)}
               placeholder={
                 stagedSlips.length > 0
-                  ? 'พิมพ์รายละเอียดสลิป เช่น "หาร 3 คน" แล้วกดส่ง...'
-                  : "พิมพ์ เช่น 'ข้าวกะเพรา 60 kbank' หรือกดแนบสลิป..."
+                  ? 'พิมพ์รายละเอียดสลิป เช่น หาร 3 คน'
+                  : 'พิมพ์รายการ เช่น ข้าวกะเพรา 60 kbank'
               }
               disabled={isProcessing}
-              className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-amber-400 focus:bg-white transition"
+              className="flex-1 h-9 px-3 bg-[#efe9df]/50 border border-[#1f1b16]/10 rounded-xl text-xs sm:text-sm text-[#1f1b16] placeholder:text-[#7b7266] focus:outline-none focus:border-[#d97706] focus:bg-[#fdfbf7] transition-colors"
             />
 
-            {/* Send Button */}
             <button
               type="submit"
               disabled={(!chatInputText.trim() && stagedSlips.length === 0) || isProcessing}
-              className="p-2 sm:px-4 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs shrink-0 disabled:opacity-40"
+              className="h-9 px-3 sm:px-4 rounded-xl bg-[#d97706] hover:bg-[#b45309] text-white font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 disabled:opacity-40"
             >
-              <Send size={15} />
+              <Send size={15} strokeWidth={1.5} />
               <span className="hidden sm:inline">ส่ง</span>
             </button>
           </form>
@@ -1135,19 +1145,19 @@ export const SetthiMooAuanView: React.FC = () => {
       {subTab === 'dashboard' && (
         <div className="space-y-4">
           {/* Budget Progress Ring */}
-          <div className="p-5 bg-white rounded-3xl border-2 border-slate-200 shadow-sm flex items-center gap-5">
+          <div className="p-5 bg-[#fdfbf7] rounded-2xl border border-[#1f1b16]/10 shadow-[0_1px_2px_rgba(31,27,22,0.05)] flex items-center gap-5">
             <div className="relative w-20 h-20 flex items-center justify-center shrink-0">
                <svg className="w-full h-full -rotate-90">
-                 <circle cx="40" cy="40" r="36" className="stroke-slate-100" strokeWidth="8" fill="none" />
-                 <circle cx="40" cy="40" r="36" className="stroke-pink-500" strokeWidth="8" fill="none" strokeDasharray={`${Math.min((monthExpense / (settings.monthlyLimit || 20000)) * 226, 226)} 226`} strokeLinecap="round" />
+                 <circle cx="40" cy="40" r="36" className="stroke-[#efe9df]" strokeWidth="7" fill="none" />
+                 <circle cx="40" cy="40" r="36" className={monthExpense > (settings.monthlyLimit || 20000) ? 'stroke-[#dc2626]' : 'stroke-[#d97706]'} strokeWidth="7" fill="none" strokeDasharray={`${Math.min((monthExpense / (settings.monthlyLimit || 20000)) * 226, 226)} 226`} strokeLinecap="round" />
                </svg>
-               <span className="absolute text-xs font-black text-slate-700">{Math.round((monthExpense / (settings.monthlyLimit || 20000)) * 100)}%</span>
+               <span className="absolute text-xs font-semibold tabular-nums text-[#1f1b16]">{Math.round((monthExpense / (settings.monthlyLimit || 20000)) * 100)}%</span>
             </div>
             <div className="space-y-1">
-               <h3 className="font-black text-slate-800 text-sm">งบรายจ่ายเดือนนี้</h3>
-               <p className="text-xs text-slate-500 font-bold">ใช้ไปแล้ว ฿{monthExpense.toLocaleString()} / ฿{(settings.monthlyLimit || 20000).toLocaleString()}</p>
-               <p className={`text-[11px] font-bold ${monthExpense > (settings.monthlyLimit || 20000) ? 'text-rose-500' : 'text-emerald-600'}`}>
-                 {monthExpense > (settings.monthlyLimit || 20000) ? 'เกินงบแล้ว!' : 'ยังอยู่ในงบ'}
+               <h3 className="font-semibold text-[#1f1b16] text-sm">งบรายจ่ายเดือนนี้</h3>
+               <p className="text-xs text-[#5e554a] font-normal tabular-nums">ใช้ไปแล้ว ฿{monthExpense.toLocaleString()} / ฿{(settings.monthlyLimit || 20000).toLocaleString()}</p>
+               <p className={`text-xs font-medium ${monthExpense > (settings.monthlyLimit || 20000) ? 'text-[#dc2626]' : 'text-[#16a34a]'}`}>
+                 {monthExpense > (settings.monthlyLimit || 20000) ? 'เกินงบประมาณที่ตั้งไว้' : 'ยังอยู่ในงบประมาณ'}
                </p>
             </div>
           </div>
