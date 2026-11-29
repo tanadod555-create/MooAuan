@@ -1163,13 +1163,13 @@ export const SetthiMooAuanView: React.FC = () => {
           </div>
 
           {/* Monthly Financial Summary Card */}
-          <div className="p-4 sm:p-5 bg-white rounded-3xl border-2 border-slate-200 shadow-sm space-y-4">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div className="p-4 sm:p-5 bg-[#fdfbf7] rounded-2xl border border-[#1f1b16]/10 shadow-[0_1px_2px_rgba(31,27,22,0.05)] space-y-4">
+            <div className="flex items-center justify-between gap-2 border-b border-[#1f1b16]/8 pb-3">
               <div>
-                <span className="text-[10px] uppercase tracking-wider font-black text-slate-400">
+                <span className="text-xs font-normal text-[#7b7266] block">
                   สรุปรายรับ-รายจ่าย
                 </span>
-                <h3 className="text-base font-black text-slate-800">
+                <h3 className="text-base font-semibold text-[#1f1b16]">
                   {now.toLocaleDateString('th-TH', { month: 'long', year: 'numeric' })}
                 </h3>
               </div>
@@ -1177,34 +1177,34 @@ export const SetthiMooAuanView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowAddModal(true)}
-                className="py-1.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black flex items-center gap-1 cursor-pointer shadow-xs"
+                className="h-8 px-3 rounded-xl bg-[#d97706] hover:bg-[#b45309] text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <Plus size={14} className="stroke-[3]" />
-                <span>+ จดรายการ</span>
+                <Plus size={14} strokeWidth={1.5} />
+                <span>จดรายการ</span>
               </button>
             </div>
 
             {/* 3 Columns Monthly Grid */}
             <div className="grid grid-cols-3 gap-2.5 text-center">
-              <div className="p-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
-                <span className="text-[10px] font-bold text-emerald-700 block">รายรับเดือนนี้</span>
-                <span className="text-xs sm:text-base font-mono font-black text-emerald-600 block mt-0.5">
+              <div className="p-3 rounded-xl bg-[#efe9df]/50 border border-[#1f1b16]/8">
+                <span className="text-[11px] font-normal text-[#5e554a] block">รายรับเดือนนี้</span>
+                <span className="text-xs sm:text-base font-mono font-semibold tabular-nums text-[#16a34a] block mt-1">
                   +฿{monthIncome.toLocaleString('th-TH', { maximumFractionDigits: 0 })}
                 </span>
               </div>
 
-              <div className="p-2.5 rounded-2xl bg-rose-50/70 border border-rose-200/80">
-                <span className="text-[10px] font-bold text-rose-700 block">รายจ่ายสะสม</span>
-                <span className="text-xs sm:text-base font-mono font-black text-rose-500 block mt-0.5">
+              <div className="p-3 rounded-xl bg-[#efe9df]/50 border border-[#1f1b16]/8">
+                <span className="text-[11px] font-normal text-[#5e554a] block">รายจ่ายสะสม</span>
+                <span className="text-xs sm:text-base font-mono font-semibold tabular-nums text-[#dc2626] block mt-1">
                   -฿{monthExpense.toLocaleString('th-TH', { maximumFractionDigits: 0 })}
                 </span>
               </div>
 
-              <div className="p-2.5 rounded-2xl bg-amber-50/70 border border-amber-200/80">
-                <span className="text-[10px] font-bold text-amber-700 block">คงเหลืองบ</span>
+              <div className="p-3 rounded-xl bg-[#efe9df]/50 border border-[#1f1b16]/8">
+                <span className="text-[11px] font-normal text-[#5e554a] block">คงเหลือสุทธิ</span>
                 <span
-                  className={`text-xs sm:text-base font-mono font-black block mt-0.5 ${
-                    remainingBudget < 0 ? 'text-rose-600' : 'text-amber-600'
+                  className={`text-xs sm:text-base font-mono font-semibold tabular-nums block mt-1 ${
+                    remainingBudget < 0 ? 'text-[#dc2626]' : 'text-[#b45309]'
                   }`}
                 >
                   ฿{remainingBudget.toLocaleString('th-TH', { maximumFractionDigits: 0 })}
@@ -1213,19 +1213,19 @@ export const SetthiMooAuanView: React.FC = () => {
             </div>
           </div>
 
-          {/* Donut Chart Component Container */}
-          <div className="p-4 sm:p-5 bg-white rounded-3xl border-2 border-slate-200 shadow-sm space-y-4">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
-              <h3 className="text-sm sm:text-base font-black text-slate-800 flex items-center gap-1.5">
-                <PieChart size={16} className="text-amber-500" />
+          {/* Category Breakdown */}
+          <div className="p-4 sm:p-5 bg-[#fdfbf7] rounded-2xl border border-[#1f1b16]/10 shadow-[0_1px_2px_rgba(31,27,22,0.05)] space-y-4">
+            <div className="flex items-center justify-between gap-2 border-b border-[#1f1b16]/8 pb-2.5">
+              <h3 className="text-sm sm:text-base font-semibold text-[#1f1b16] flex items-center gap-2">
+                <PieChart size={16} strokeWidth={1.5} className="text-[#d97706]" />
                 <span>สัดส่วนการเงินเดือนนี้</span>
               </h3>
-              <div className="flex gap-1 text-[11px] font-bold">
+              <div className="inline-flex p-0.5 bg-[#efe9df] rounded-lg border border-[#1f1b16]/10 text-xs font-medium">
                 <button
                   type="button"
                   onClick={() => setStatsViewMode('EXPENSE')}
-                  className={`px-2 py-1 rounded-lg cursor-pointer ${
-                    statsViewMode === 'EXPENSE' ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-600'
+                  className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
+                    statsViewMode === 'EXPENSE' ? 'bg-[#fdfbf7] text-[#1f1b16] shadow-[0_1px_2px_rgba(31,27,22,0.05)]' : 'text-[#5e554a]'
                   }`}
                 >
                   รายจ่าย
@@ -1233,8 +1233,8 @@ export const SetthiMooAuanView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setStatsViewMode('INCOME')}
-                  className={`px-2 py-1 rounded-lg cursor-pointer ${
-                    statsViewMode === 'INCOME' ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-600'
+                  className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
+                    statsViewMode === 'INCOME' ? 'bg-[#fdfbf7] text-[#1f1b16] shadow-[0_1px_2px_rgba(31,27,22,0.05)]' : 'text-[#5e554a]'
                   }`}
                 >
                   รายรับ
@@ -1243,63 +1243,79 @@ export const SetthiMooAuanView: React.FC = () => {
             </div>
 
             {statsViewMode === 'EXPENSE' && (
-              <div className="space-y-2">
+              <div className="space-y-3">
                 {expenseCatData.length === 0 ? (
-                  <p className="text-xs text-slate-400 text-center py-4">ยังไม่มีรายจ่ายในเดือนนี้</p>
+                  <p className="text-xs text-[#7b7266] text-center py-4">ยังไม่มีรายจ่ายในเดือนนี้</p>
                 ) : (
-                  expenseCatData.map((cat) => (
-                    <div key={cat.name} className="flex items-center justify-between text-xs py-1">
-                      <div className="flex items-center gap-2">
-                        <span>{cat.icon}</span>
-                        <span className="font-bold text-slate-700">{cat.name}</span>
+                  expenseCatData.map((cat) => {
+                    const pct = monthExpense > 0 ? Math.round((cat.amount / monthExpense) * 100) : 0;
+                    return (
+                      <div key={cat.name} className="space-y-1">
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
+                            <span className="font-medium text-[#1f1b16]">{cat.name}</span>
+                          </div>
+                          <span className="font-mono font-medium tabular-nums text-[#5e554a]">
+                            ฿{cat.amount.toLocaleString()} ({pct}%)
+                          </span>
+                        </div>
+                        <div className="w-full h-1.5 bg-[#efe9df] rounded-full overflow-hidden">
+                          <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: cat.color }} />
+                        </div>
                       </div>
-                      <span className="font-mono font-bold text-rose-500">
-                        ฿{cat.amount.toLocaleString()}
-                      </span>
-                    </div>
-                  ))
+                    );
+                  })
                 )}
               </div>
             )}
 
             {statsViewMode === 'INCOME' && (
-              <div className="space-y-2">
+              <div className="space-y-3">
                 {incomeCatData.length === 0 ? (
-                  <p className="text-xs text-slate-400 text-center py-4">ยังไม่มีรายรับในเดือนนี้</p>
+                  <p className="text-xs text-[#7b7266] text-center py-4">ยังไม่มีรายรับในเดือนนี้</p>
                 ) : (
-                  incomeCatData.map((cat) => (
-                    <div key={cat.name} className="flex items-center justify-between text-xs py-1">
-                      <div className="flex items-center gap-2">
-                        <span>{cat.icon}</span>
-                        <span className="font-bold text-slate-700">{cat.name}</span>
+                  incomeCatData.map((cat) => {
+                    const pct = monthIncome > 0 ? Math.round((cat.amount / monthIncome) * 100) : 0;
+                    return (
+                      <div key={cat.name} className="space-y-1">
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
+                            <span className="font-medium text-[#1f1b16]">{cat.name}</span>
+                          </div>
+                          <span className="font-mono font-medium tabular-nums text-[#16a34a]">
+                            +฿{cat.amount.toLocaleString()} ({pct}%)
+                          </span>
+                        </div>
+                        <div className="w-full h-1.5 bg-[#efe9df] rounded-full overflow-hidden">
+                          <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: cat.color }} />
+                        </div>
                       </div>
-                      <span className="font-mono font-bold text-emerald-600">
-                        +฿{cat.amount.toLocaleString()}
-                      </span>
-                    </div>
-                  ))
+                    );
+                  })
                 )}
               </div>
             )}
           </div>
 
-          {/* Transactions List with Zero-wrap numbers */}
-          <div className="p-4 sm:p-5 bg-white rounded-3xl border-2 border-slate-200 shadow-sm space-y-3">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
-              <h3 className="text-sm sm:text-base font-black text-slate-800">
+          {/* Transactions List */}
+          <div className="p-4 sm:p-5 bg-[#fdfbf7] rounded-2xl border border-[#1f1b16]/10 shadow-[0_1px_2px_rgba(31,27,22,0.05)] space-y-3">
+            <div className="flex items-center justify-between gap-2 border-b border-[#1f1b16]/8 pb-2.5">
+              <h3 className="text-sm sm:text-base font-semibold text-[#1f1b16] tabular-nums">
                 รายการวันที่ {selectedDate} ({filteredTransactions.length})
               </h3>
               <input
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="px-2.5 py-1 text-xs font-bold rounded-lg border border-slate-200 bg-slate-50"
+                className="h-8 px-2.5 text-xs font-medium rounded-lg border border-[#1f1b16]/10 bg-[#efe9df]/50 text-[#1f1b16] tabular-nums"
               />
             </div>
 
             {filteredTransactions.length === 0 ? (
-              <div className="text-center py-8 text-slate-400 text-xs">
-                ไม่มีรายการในวันที่เลือก สามารถสลับไปแท็บ 💬 แชทช่วยจด เพื่อส่งสลิปหรือพิมพ์บันทึกได้เลย!
+              <div className="text-center py-8 text-[#7b7266] text-xs">
+                ไม่มีรายการในวันที่เลือก สามารถสลับไปแท็บแชทช่วยจดหรือกดปุ่มด้านบนเพื่อบันทึกได้
               </div>
             ) : (
               <div className="space-y-2">
@@ -1308,27 +1324,27 @@ export const SetthiMooAuanView: React.FC = () => {
                   return (
                     <div
                       key={tx.id}
-                      className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2"
+                      className="p-3 rounded-xl bg-[#efe9df]/40 border border-[#1f1b16]/8 flex items-center justify-between gap-2"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-base shrink-0">
-                          {cat.icon}
+                        <div className="w-8 h-8 rounded-lg bg-[#fdfbf7] border border-[#1f1b16]/10 flex items-center justify-center shrink-0">
+                          <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: cat.color }} />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-extrabold text-xs text-slate-800 truncate">
+                          <p className="font-medium text-xs text-[#1f1b16] truncate">
                             {tx.merchant}
                           </p>
-                          <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-semibold mt-0.5">
+                          <div className="flex items-center gap-1.5 text-[11px] text-[#7b7266] font-normal tabular-nums mt-0.5">
                             <span>{tx.time}</span>
-                            <span>•</span>
+                            <span>·</span>
                             <span>{tx.wallet}</span>
                             {tx.linked_food_log_id && (
                               <button
                                 type="button"
                                 onClick={() => setActiveWorld('fit')}
-                                className="text-pink-600 font-bold hover:underline cursor-pointer"
+                                className="text-[#db2777] font-medium hover:underline cursor-pointer"
                               >
-                                [🍱 ดูอาหาร]
+                                ดูอาหาร
                               </button>
                             )}
                           </div>
@@ -1337,7 +1353,7 @@ export const SetthiMooAuanView: React.FC = () => {
 
                       <div className="flex items-center gap-2 shrink-0">
                         <span
-                          className={`font-mono font-black text-xs sm:text-sm whitespace-nowrap ${
+                          className={`font-mono font-medium tabular-nums text-xs sm:text-sm whitespace-nowrap ${
                             tx.type === 'INCOME' ? 'text-emerald-600' : 'text-rose-500'
                           }`}
                         >
