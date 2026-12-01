@@ -2446,7 +2446,7 @@ export const FoodView: React.FC = () => {
 
       {/* Photo Preview & Note Modal (Appears immediately AFTER taking or uploading photo(s)) */}
       {showPhotoNoteModal && pendingPhotos.length > 0 && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
           <div className="relative w-full max-w-lg bg-white border-t sm:border border-pink-200 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl p-5 sm:p-6 space-y-4 max-h-[92dvh] sm:max-h-[85vh] overflow-y-auto pb-[max(1.25rem,env(safe-area-inset-bottom))] overscroll-contain">
             <div className="flex items-center justify-between pb-3 border-b border-pink-100 shrink-0">
               <div className="flex items-center gap-2">
@@ -2666,7 +2666,7 @@ export const FoodView: React.FC = () => {
 
       {/* AI Food Analysis Result Modal */}
       {showAiResultModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
           <div className="relative w-full max-w-lg max-h-[92dvh] sm:max-h-[85vh] bg-white border-t sm:border border-pink-200 rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             {/* Header */}
             <div className="p-4 border-b border-pink-100 bg-pink-50/60 flex items-center justify-between shrink-0">
@@ -2942,8 +2942,8 @@ export const FoodView: React.FC = () => {
 
       {/* AI Text Food Search & Add Modal */}
       {showAiTextModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
-          <div className="relative w-full max-w-lg max-h-[92dvh] sm:max-h-[85vh] bg-white border-t sm:border border-purple-200 rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="relative w-full max-w-lg max-h-[88dvh] bg-[#fdfbf7] border border-[#1f1b16]/10 rounded-2xl overflow-hidden flex flex-col shadow-2xl">
             {/* Modal Header */}
             <div className="p-4 border-b border-purple-100 bg-gradient-to-r from-purple-50 via-pink-50 to-rose-50 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
@@ -3396,7 +3396,7 @@ export const FoodView: React.FC = () => {
 
       {/* Manual Entry Modal (With Micronutrients) */}
       {showManualModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
           <div className="relative w-full max-w-md max-h-[92dvh] sm:max-h-[85vh] bg-white border-t sm:border border-pink-200 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-pink-100 shrink-0">
               <div className="flex items-center gap-2">
@@ -3691,7 +3691,7 @@ export const FoodView: React.FC = () => {
 
       {/* Edit Food Modal */}
       {showEditModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
           <div className="relative w-full max-w-md max-h-[92dvh] sm:max-h-[85vh] bg-white border-t sm:border border-pink-200 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-pink-100 shrink-0">
               <div className="flex items-center gap-2">
@@ -4079,7 +4079,7 @@ export const FoodView: React.FC = () => {
 
       {/* Custom Nutrition Targets & Limits Adjustment Modal (Bottom Sheet on mobile) */}
       {showAdjustNutritionModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
           <div className="absolute inset-0" onClick={() => setShowAdjustNutritionModal(false)} />
           <div className="relative w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl border border-pink-200 shadow-2xl z-10 max-h-[92dvh] flex flex-col overflow-hidden pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             {/* Header */}

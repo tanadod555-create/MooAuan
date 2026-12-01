@@ -1707,8 +1707,8 @@ export const SetthiMooAuanView: React.FC = () => {
 
       {/* Classic Slip Upload + Note Modal */}
       {showSlipModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
-          <div className="relative w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-amber-200 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="relative w-full max-w-md bg-[#fdfbf7] rounded-2xl p-5 shadow-2xl border border-[#1f1b16]/10 space-y-4 max-h-[88dvh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-amber-100 pb-2.5">
               <div className="flex items-center gap-2">
                 <Camera size={18} className="text-amber-500" />
@@ -1819,8 +1819,8 @@ export const SetthiMooAuanView: React.FC = () => {
 
       {/* Classic AI Quick Text Modal */}
       {showAiQuickModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
-          <div className="relative w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-purple-200 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="relative w-full max-w-md bg-[#fdfbf7] rounded-2xl p-5 shadow-2xl border border-[#1f1b16]/10 space-y-4">
             <div className="flex items-center justify-between border-b border-purple-100 pb-2.5">
               <div className="flex items-center gap-2">
                 <Sparkles size={18} className="text-purple-500" />
